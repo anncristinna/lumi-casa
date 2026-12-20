@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Data_Vencimento_Obrigatorio_Manutencao</fullName>
+    <active>true</active>
+    <description
+  >Data de vencimento é obrigatorio quando o registro é do tipo Manutencao preventiva</description>
+    <errorConditionFormula>AND(
+  RecordType.DeveloperName = &quot;Manutencao_Preventiva&quot;,
+  ISBLANK( Data_Vencimento__c )
+)</errorConditionFormula>
+    <errorDisplayField>Data_Vencimento__c</errorDisplayField>
+    <errorMessage>Preencha a data de vencimento</errorMessage>
+</ValidationRule>
